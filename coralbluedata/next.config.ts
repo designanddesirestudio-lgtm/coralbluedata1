@@ -29,6 +29,20 @@ const nextConfig: NextConfig = {
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
+  // Serve the static landing pages in /public at their clean canonical URLs
+  // (no .html extension), matching the <link rel="canonical"> in each file.
+  async rewrites() {
+    return [
+      {
+        source: "/healthcare-email-list",
+        destination: "/healthcare-email-list.html",
+      },
+      {
+        source: "/technology-users-email-list",
+        destination: "/technology-users-email-list.html",
+      },
+    ];
+  },
 };
 
 export default nextConfig;
