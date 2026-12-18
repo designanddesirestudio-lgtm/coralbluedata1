@@ -41,6 +41,10 @@ const nextConfig: NextConfig = {
         source: "/technology-users-email-list",
         destination: "/technology-users-email-list.html",
       },
+      {
+        source: "/custom-b2b-email-list",
+        destination: "/custom-b2b-email-list.html",
+      },
     ];
   },
 };
