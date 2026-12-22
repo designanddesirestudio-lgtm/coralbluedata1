@@ -9,8 +9,7 @@ import { listNav, getSettings } from "@/lib/content";
  * contact details). Columns come from CMS-managed nav menus.
  */
 export async function SiteFooter() {
-  const [solutions, servicesCol, resources, company, settings] = await Promise.all([
-    listNav("footer_solutions"),
+  const [servicesCol, resources, company, settings] = await Promise.all([
     listNav("footer_services"),
     listNav("footer_resources"),
     listNav("footer_company"),
@@ -24,7 +23,7 @@ export async function SiteFooter() {
     <footer className="surface-dark relative overflow-hidden">
       <div className="absolute inset-0 bg-grid-fade [background-size:28px_28px] opacity-20" aria-hidden />
       <div className="container relative py-16 md:py-20">
-        <div className="grid gap-12 lg:grid-cols-[1.3fr_1fr_1fr_1fr_1fr]">
+        <div className="grid gap-12 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
           {/* Brand + contact */}
           <div>
             <Image
@@ -65,7 +64,6 @@ export async function SiteFooter() {
             )}
           </div>
 
-          <FooterCol title="Solutions" items={solutions} />
           <FooterCol title="Services" items={servicesCol} />
           <FooterCol title="Resources" items={resources} />
           <FooterCol title="Company" items={company} />

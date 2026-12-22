@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import { Mail, Phone, MapPin, Clock } from "lucide-react";
+import { UserCheck, ListChecks, Mail } from "lucide-react";
 import { PageHero } from "@/components/site/PageHero";
 import { EnquiryForm } from "@/components/site/EnquiryForm";
-import { getSettings } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -10,13 +9,12 @@ export const metadata: Metadata = {
 };
 
 export default async function ContactPage() {
-  const settings = await getSettings();
   return (
     <>
       <PageHero
         eyebrow="Contact"
-        title="Let's talk about your data"
-        description="Tell us what you're trying to reach and how your team works. We'll respond with next steps."
+        title="Less chasing. More closing."
+        description="Right-fit accounts, current contacts, and records your team doesn't have to double-check, more time selling, less time sorting."
         crumbs={[{ label: "Contact" }]}
       />
       <section className="section bg-mist-50">
@@ -24,29 +22,25 @@ export default async function ContactPage() {
           <div>
             <h2 className="text-xl font-semibold text-ink-900">Reach us</h2>
             <ul className="mt-6 space-y-5 text-sm">
-              {settings?.contactEmail ? (
-                <ContactRow icon={Mail} label="Email">
-                  <a href={`mailto:${settings.contactEmail}`} className="text-coral-700 hover:underline">
-                    {settings.contactEmail}
+              <ContactRow icon={UserCheck} label="How we respond">
+                <span className="text-ink-800">
+                  A specialist reviews every enquiry personally — no auto-reply, no sales queue. You&apos;ll hear back
+                  within two business days, by email.
+                </span>
+              </ContactRow>
+              <ContactRow icon={ListChecks} label="What to include">
+                <span className="text-ink-800">
+                  The more specific you are about the industries, roles, and volume you&apos;re targeting, the faster we
+                  can tell you what&apos;s realistic.
+                </span>
+              </ContactRow>
+              <ContactRow icon={Mail} label="Not ready for a form?">
+                <span className="text-ink-800">
+                  You&apos;d rather write directly to{" "}
+                  <a href="mailto:support@coralbluedata.com" className="text-coral-700 hover:underline">
+                    support@coralbluedata.com
                   </a>
-                </ContactRow>
-              ) : (
-                <ContactRow icon={Mail} label="Email">
-                  <span className="text-mist-500">Use the form — email is set up in the CMS once confirmed.</span>
-                </ContactRow>
-              )}
-              {settings?.contactPhone && (
-                <ContactRow icon={Phone} label="Phone">
-                  <a href={`tel:${settings.contactPhone}`} className="text-ink-800">{settings.contactPhone}</a>
-                </ContactRow>
-              )}
-              {settings?.contactAddress && (
-                <ContactRow icon={MapPin} label="Office">
-                  <span className="whitespace-pre-line text-ink-800">{settings.contactAddress}</span>
-                </ContactRow>
-              )}
-              <ContactRow icon={Clock} label="Response time">
-                <span className="text-ink-800">Typically within two business days.</span>
+                </span>
               </ContactRow>
             </ul>
           </div>
